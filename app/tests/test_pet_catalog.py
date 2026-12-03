@@ -25,3 +25,13 @@ def test_search_pets_filters_by_tag() -> None:
 def test_search_pets_validates_max_results(max_results: int) -> None:
     with pytest.raises(ValueError, match="max_results"):
         search_pets(max_results=max_results)
+
+
+def test_search_pets_empty_status_excludes_pending() -> None:
+    """Regression test: empty status should use default filter, not bypass it."""
+    results = search_pets(status="")
+
+    # Should return only available pets, not pending ones
+    assert all(pet.status == "available" for pet in results)
+    assert "Nova" not in [pet.name for pet in results]  # Nova is pending
+    assert len(results) == 3  # Mochi, Scout, Pip
