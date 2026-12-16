@@ -25,3 +25,22 @@ def test_search_pets_filters_by_tag() -> None:
 def test_search_pets_validates_max_results(max_results: int) -> None:
     with pytest.raises(ValueError, match="max_results"):
         search_pets(max_results=max_results)
+
+
+def test_search_pets_with_empty_status_returns_only_available() -> None:
+    """Regression test: empty status should return only available pets, not all pets."""
+    results = search_pets(status="")
+
+    result_ids = [pet.id for pet in results]
+    assert "pet-103" not in result_ids, "Nova (pending) should not appear with empty status"
+    assert "pet-100" in result_ids, "Mochi (available) should appear"
+    assert all(pet.status == "available" for pet in results)
+
+
+def test_search_pets_with_whitespace_status_returns_only_available() -> None:
+    """Regression test: whitespace-only status should return only available pets."""
+    results = search_pets(status="   ")
+
+    result_ids = [pet.id for pet in results]
+    assert "pet-103" not in result_ids, "Nova (pending) should not appear with whitespace status"
+    assert all(pet.status == "available" for pet in results)
