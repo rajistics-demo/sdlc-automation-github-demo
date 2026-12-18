@@ -9,6 +9,22 @@ def test_search_pets_filters_by_species_and_status() -> None:
     assert [pet.id for pet in results] == ["pet-101"]
 
 
+def test_search_pets_excludes_pending_with_empty_status() -> None:
+    """Regression test for ACME-39: empty status should default to available."""
+    results = search_pets(status="")
+
+    assert all(pet.status == "available" for pet in results)
+    assert "pet-103" not in [pet.id for pet in results]
+
+
+def test_search_pets_excludes_pending_with_whitespace_status() -> None:
+    """Regression test for ACME-39: whitespace status should default to available."""
+    results = search_pets(status="  ")
+
+    assert all(pet.status == "available" for pet in results)
+    assert "pet-103" not in [pet.id for pet in results]
+
+
 def test_search_pets_can_find_pending_pets_when_requested() -> None:
     results = search_pets(species="dog", status="pending")
 
