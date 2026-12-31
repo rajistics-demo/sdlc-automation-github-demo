@@ -13,3 +13,6 @@ work/
 tmp/
 .local-demo-notes/
 factory_runs/
+
+# OpenHands agent private memory (never commit)
+.openhands/memory/
