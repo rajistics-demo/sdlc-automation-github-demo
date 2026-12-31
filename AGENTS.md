@@ -19,6 +19,7 @@ This is the GitHub-native SDLC Automation Demo. Customer-facing language should 
 - OpenHands may create branches, tests, comments, reports, and draft PRs when the relevant GitHub label or comment asks it to.
 - Do not push directly to `main`.
 - Do not print or commit secrets.
+- Never commit `.openhands/memory/`; it is the agent's private memory, not part of this repo.
 - Prefer deterministic scripts and preflight checks before spending LLM calls.
 - Use `docs/repo-memory/` and `skills/sdlc-context-reuse/SKILL.md` before broad exploration; use lower-cost scout/model profiles for context gathering when available.
 - Use event-driven GitHub triggers instead of polling.
