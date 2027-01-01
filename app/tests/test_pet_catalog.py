@@ -9,6 +9,23 @@ def test_search_pets_filters_by_species_and_status() -> None:
     assert [pet.id for pet in results] == ["pet-101"]
 
 
+def test_search_pets_with_empty_status_filters_to_available() -> None:
+    """Regression test: empty status string should default to available pets only."""
+    results = search_pets(status="")
+
+    assert all(pet.status == "available" for pet in results)
+    assert [pet.id for pet in results] == ["pet-100", "pet-101", "pet-102"]
+    assert "pet-103" not in [pet.id for pet in results]
+
+
+def test_search_pets_with_empty_status_and_species_filters_correctly() -> None:
+    """Regression test: empty status with species filter should return only available pets."""
+    results = search_pets(species="dog", status="")
+
+    assert [pet.id for pet in results] == ["pet-101"]
+    assert "pet-103" not in [pet.id for pet in results]
+
+
 def test_search_pets_can_find_pending_pets_when_requested() -> None:
     results = search_pets(species="dog", status="pending")
 
