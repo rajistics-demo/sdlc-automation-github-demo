@@ -25,3 +25,21 @@ def test_search_pets_filters_by_tag() -> None:
 def test_search_pets_validates_max_results(max_results: int) -> None:
     with pytest.raises(ValueError, match="max_results"):
         search_pets(max_results=max_results)
+
+
+def test_search_pets_excludes_pending_with_empty_status() -> None:
+    """Regression test for ACME-34: empty status should not bypass the filter."""
+    results = search_pets(status="")
+
+    pet_ids = [pet.id for pet in results]
+    assert "pet-103" not in pet_ids, "Nova (pending) should not appear with empty status"
+    assert "pet-100" in pet_ids, "Mochi (available) should appear"
+
+
+def test_search_pets_excludes_pending_from_default_search() -> None:
+    """Ensure default search (no args) excludes pending pets."""
+    results = search_pets()
+
+    pet_ids = [pet.id for pet in results]
+    assert "pet-103" not in pet_ids, "Nova (pending) should not appear in default search"
+    assert len([p for p in results if p.status == "available"]) == len(results)
