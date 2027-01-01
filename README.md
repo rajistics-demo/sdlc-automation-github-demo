@@ -145,6 +145,8 @@ secrets stay in the OpenHands secret store or local `.env`, never in the repo.
 
 ## Fast Local Validation
 
+The `python3 -m pytest -q` command runs the Python test suite from the repository root.
+
 ```bash
 python3 -m pytest -q
 python3 scripts/validation/preflight_github_demo.py --offline
