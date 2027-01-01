@@ -32,13 +32,17 @@ def search_pets(
     tag: str | None = None,
     max_results: int = 10,
 ) -> list[Pet]:
-    """Search pets by name, species, status, and tag."""
+    """Search pets by name, species, status, and tag.
+    
+    By default, returns only available pets. To search pending pets,
+    explicitly pass status="pending".
+    """
     if max_results < 1 or max_results > 50:
         raise ValueError("max_results must be between 1 and 50")
 
     normalized_query = query.strip().lower()
     normalized_species = species.strip().lower() if species else None
-    normalized_status = status.strip().lower()
+    normalized_status = status.strip().lower() if status else "available"
     normalized_tag = tag.strip().lower() if tag else None
 
     matches: list[Pet] = []
@@ -47,7 +51,7 @@ def search_pets(
             continue
         if normalized_species and normalized_species != pet.species:
             continue
-        if normalized_status and normalized_status != pet.status:
+        if normalized_status != pet.status:
             continue
         if normalized_tag and normalized_tag not in pet.tags:
             continue
